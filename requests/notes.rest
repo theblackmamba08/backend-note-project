@@ -7,10 +7,12 @@ GET http://localhost:3001/api/notes/1
 ### Create a new note
 POST http://localhost:3001/api/notes
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJvb3QiLCJpZCI6IjY4YjllZGJkMWYxZmNkZDUxYzAzNGE4ZiIsImlhdCI6MTc1NzUwMjUwNSwiZXhwIjoxNzU3NTA2MTA1fQ.lLbDh7r0ej7fvVzCn0oDAd701K8xajWtuEZ5AYQjBNc
 
 {
-  "content": "Nouvelle note via .rest",
-  "important": true
+  "content": "Salut",
+  "important": true,
+  "userId": "68b9edbd1f1fcdd51c034a8f"
 }
 
 ### Delete a note by id

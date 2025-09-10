@@ -8,15 +8,17 @@
     "dev": "cross-env NODE_ENV=development node --watch index.js",
     "test": "cross-env NODE_ENV=test node --test",
     "lint": "eslint .",
-    "test:only":"cross-env NODE_ENV=test node --test --test-only",
+    "test:only": "cross-env NODE_ENV=test node --test --test-only",
     "build:ui": "rm -rf dist && cd ../note-project && npm run build && cp -r dist ../backend-note-project/dist",
     "deploy:full": "npm run build:ui && git add . && git commit -m 'Deploying full app' && git push"
   },
   "author": "Cabrel Fosso",
   "license": "MIT",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.18.0"
   },
   "devDependencies": {

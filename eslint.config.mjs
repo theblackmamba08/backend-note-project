@@ -16,7 +16,7 @@ export default [
     },
     rules: {
       '@stylistic/indent': ['error', 4],
-      '@stylistic/linebreak-style': ['error', 'unix'],
+      //'@stylistic/linebreak-style': ['error', 'unix'],
       '@stylistic/quotes': ['error', 'single'],
       '@stylistic/semi': ['error', 'never'],
       eqeqeq: 'error',
