@@ -25,7 +25,7 @@ loginRouter.post('/', async (request, response) => {
         userForToken,
         process.env.SECRET,
         {
-            expiresIn: 60 * 60,
+            expiresIn: 60 * 5,
         })
 
     response.status(200).send({
