@@ -1,16 +1,6 @@
 const notesRouter = require('express').Router()
 const Note = require('../models/note')
-const User = require('../models/user')
-const jwt = require('jsonwebtoken')
-
-// fonction utilitaire pour extraire le token depuis l'en-tête Authorization
-const getTokenFrom = (request) => {
-    const authorization = request.get('authorization')
-    if (authorization && authorization.startsWith('Bearer ')) {
-        return authorization.replace('Bearer ', '')
-    }
-    return null
-}
+const { userExtractor } = require('./../utils/middleware')
 
 // GET toutes les notes
 notesRouter.get('/', async (request, response) => {
@@ -29,20 +19,10 @@ notesRouter.get('/:id', async (request, response) => {
 })
 
 // POST nouvelle note
-notesRouter.post('/', async (request, response) => {
+notesRouter.post('/', userExtractor, async (request, response) => {
     const body = request.body
 
-    const decodedToken = jwt.verify(getTokenFrom(request), process.env.SECRET)
-    if (!decodedToken.id) {
-        return response.status(401).json({ error: 'token invalid' })
-    }
-
-    const user = await User.findById(decodedToken.id)
-    if (!user) {
-        return response
-            .status(400)
-            .json({ error: 'userId missing or not valid' })
-    }
+    const user = request.user
 
     const note = new Note({
         content: body.content,
@@ -75,22 +55,22 @@ notesRouter.put('/:id', (request, response, next) => {
         .catch((error) => next(error))
 })
 
-// DELETE note
-// notesRouter.delete('/:id', (request, response, next) => {
-//     Note.findById(request.params.id)
-//         .then(note => {
-//             if (!note) {
-//                 return response.status(410).json({
-//                     message: 'La note a déjà été supprimée du serveur.'
-//                 })
-//             }
-//             return Note.findByIdAndDelete(request.params.id)
-//                 .then(() => response.status(204).end())
-//         })
-//         .catch(error => next(error))
-// })
+notesRouter.delete('/:id', userExtractor, async (request, response) => {
+    const blog = await Note.findById(request.params.id)
+    if (!blog) {
+        return response.status(404).json({
+            message: 'Le blog a déjà été supprimée du serveur.',
+        })
+    }
 
-notesRouter.delete('/:id', async (request, response) => {
+    const user = request.user
+
+    if (blog.user.toString() !== user._id.toString()) {
+        return response
+            .status(403)
+            .json({ error: 'only the creator can delete this blog' })
+    }
+
     await Note.findByIdAndDelete(request.params.id)
     response.status(204).end()
 })

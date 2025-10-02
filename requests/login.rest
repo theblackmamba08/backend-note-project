@@ -6,3 +6,12 @@ Content-Type: application/json
   "username": "root",
   "password": "salainen"
 }
+
+### Create a token
+POST http://localhost:3001/api/login
+Content-Type: application/json
+
+{
+  "username": "Dupont",
+  "password": "Dupont"
+}

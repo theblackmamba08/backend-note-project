@@ -9,13 +9,15 @@
     "test": "cross-env NODE_ENV=test node --test",
     "lint": "eslint .",
     "test:only": "cross-env NODE_ENV=test node --test --test-only",
-    "build:ui": "rm -rf dist && cd ../note-project && npm run build && cp -r dist ../backend-note-project/dist",
-    "deploy:full": "npm run build:ui && git add . && git commit -m 'Deploying full app' && git push"
+    "build:ui": "rm -rf dist && cd ../note-3-project && npm run build && cp -r dist ../backend-note-project/dist",
+    "deploy:full": "npm run build:ui && git add . && git commit -m 'Deploying full app' && git push",
+    "start:test": "cross-env NODE_ENV=test node --watch index.js"
   },
-  "author": "Cabrel Fosso",
+  "author": "theblackmamba08",
   "license": "MIT",
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "cross-env": "^10.0.0",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
@@ -24,7 +26,6 @@
   "devDependencies": {
     "@eslint/js": "^9.34.0",
     "@stylistic/eslint-plugin": "^5.3.1",
-    "cross-env": "^10.0.0",
     "eslint": "^9.34.0",
     "globals": "^16.3.0",
     "nodemon": "^3.1.10",

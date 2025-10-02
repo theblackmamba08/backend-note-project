@@ -10,3 +10,13 @@ Content-Type: application/json
   "name": "superuser",
   "password": "salainen"
 }
+
+### Create a new user
+POST http://localhost:3001/api/users
+Content-Type: application/json
+
+{
+  "username": "theblackmamba08",
+  "name": "theblackmamba08",
+  "password": "theblackmamba08"
+}
